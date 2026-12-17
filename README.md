@@ -1,97 +1,51 @@
 # Tic-Tac-Toe Java CLI
 
-A two-player Tic-Tac-Toe game implemented in Java using a command-line interface (CLI).
-
-## Project Purpose
-
-The purpose of this project is to implement the classic Tic-Tac-Toe game in Java while gaining practical experience with object-oriented programming, two-dimensional arrays, game logic, and user input validation.
-
-## Problem Statement
-
-This project allows two players to play Tic-Tac-Toe directly in the terminal. The program manages the game board, handles player turns, validates moves, and automatically determines whether the game has ended in a win or a draw.
-
-## Features
-
-- Two-player gameplay on a 3×3 board.
-- Interactive command-line interface.
-- Automatic player turn management.
-- Horizontal, vertical, and diagonal win detection.
-- Draw detection.
-- User input validation and error handling.
-- Prevention of moves in occupied cells.
-
-## Technologies Used
-
-- Java
-- Java Development Kit (JDK)
-- Java Scanner for user input
-- Object-Oriented Programming (OOP)
-- Two-dimensional arrays
+Play Tic-Tac-Toe with a friend on the same computer. Take turns placing X and O on a 3×3 board in the terminal.
 
 ## Installation and Usage
 
-### Prerequisites
+### Option 1 — Play on Windows (x64)
 
-Make sure that Git and the Java Development Kit (JDK) are installed on your computer.
+The Windows launcher includes the Java compiler and runtime. You can play without installing Git or a Java Development Kit (JDK).
 
-### 1. Clone the repository
+1. Open the [GitHub repository](https://github.com/ShayanRashidi2007/tic-tac-toe-java-cli) and select **Code → Download ZIP**.
+2. Right-click the downloaded ZIP file and select **Extract All**.
+3. Open the extracted folder containing `TicTacToe.exe` and the `game` folder.
+4. Double-click `TicTacToe.exe` and wait for Player X’s first turn.
+
+**Keep `TicTacToe.exe` and the `game` folder together.** The launcher compiles `game/Main.java` and `game/TicTacToe.java` each time you open it. If you see a message about missing source files, check that both files are in `game` and that you extracted the entire ZIP.
+
+### Option 2 — Compile and run from source (Windows, macOS, or Linux)
+
+Install a JDK that provides both `javac` and `java`. Git is optional if you download and extract the ZIP.
+
+If you have Git, clone the repository and enter the project directory.
 
 ```bash
 git clone https://github.com/ShayanRashidi2007/tic-tac-toe-java-cli.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd tic-tac-toe-java-cli
 ```
 
-### 3. Compile the Java source files
+If you downloaded the ZIP, open a terminal in the extracted folder containing `game`. From there, compile and run the game.
 
 ```bash
-javac -d out game/Main.java game/TicTacToe.java
-```
-
-### 4. Run the application
-
-```bash
+javac -encoding UTF-8 -d out game/Main.java game/TicTacToe.java
 java -cp out game.Main
 ```
 
+The compiler places the compiled classes in `out/`. To play again, run `java -cp out game.Main`. Recompile after editing either Java file.
+
 ## How to Play
 
-1. Player X starts the game.
-2. Enter the row and column numbers separated by a comma.
-3. Both numbers must be between 1 and 3.
-4. Players alternate turns after each valid move.
-5. The first player to place three matching symbols in a row,
-column, or diagonal wins.
-6. If all cells are occupied without a winner, the game ends in a draw.
-
-For example, entering `1,2` places the current player's symbol
-in the first row and second column.
-
-## Project Structure
-
-```text
-tic-tac-toe-java-cli/
-├── game/
-│   ├── Main.java
-│   └── TicTacToe.java
-├── .gitignore
-└── README.md
-```
-
-| File | Description |
-| --- | --- |
-| `game/Main.java` | Entry point of the application. Initializes the Scanner and TicTacToe object and starts the game. |
-| `game/TicTacToe.java` | Contains the game logic, board management, input validation, and result detection. |
-| `.gitignore` | Specifies files and directories that should be excluded from Git. |
-| `README.md` | Provides project documentation and usage instructions. |
+1. Player X goes first.
+2. Enter a move as `row,column` and press Enter. Rows run from top to bottom and columns from left to right, both numbered 1 through 3.
+3. For example, enter `1,2` for the top-middle cell or `2,2` for the center.
+4. Players switch turns after each valid move. If a move is invalid or the cell is occupied, the same player tries again.
+5. The first player to fill a row, column, or diagonal with their mark wins. A full board with no winner is a draw.
 
 ## Example Output
 
-An example of a completed game in which Player X wins:
+After the moves `1,1`, `2,1`, `1,2`, `2,2`, and `1,3`, Player X wins across the top row.
 
 ```text
  X | X | X
@@ -102,3 +56,35 @@ An example of a completed game in which Player X wins:
 
 The winner is X!
 ```
+
+## Project Purpose
+
+I built this game to practice object-oriented programming in Java, represent a board with a two-dimensional array, and validate user input.
+
+## Problem Statement
+
+The game needs to enforce the rules for two players sharing a terminal. It must reject invalid moves without skipping a turn, prevent players from overwriting marks, and distinguish a win on the final move from a draw.
+
+## Features
+
+- Displays the board before each turn and at the end of the game.
+- Checks the input format, coordinate range, and availability of the selected cell.
+- Detects wins across all three rows, all three columns, and both diagonals.
+- Checks for a winner before declaring a draw.
+
+## Technologies Used
+
+- **Java** and `java.util.Scanner` for game logic and terminal input.
+- **Two-dimensional integer array** for the board. X is stored as `1`, O as `-1`, and an empty cell as `0`. A line totaling `3` or `-3` identifies the winner.
+- **JDK tools** for compiling and running the game.
+- **C# and .NET Framework** for the Windows launcher, with a reduced Java distribution built using `jlink`.
+
+## Project Structure
+
+| File | Description |
+| --- | --- |
+| `TicTacToe.exe` | Windows x64 launcher that compiles the Java source files and starts the game. |
+| `game/Main.java` | Creates the `Scanner` and `TicTacToe` objects and starts the game. |
+| `game/TicTacToe.java` | Displays the board, validates moves, manages turns, and detects wins and draws. |
+| `.gitignore` | Lists files and directories Git should ignore. |
+| `README.md` | Explains how to run and play the game. |
