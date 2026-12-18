@@ -80,7 +80,7 @@ public class TicTacToe {
 
     // Method for asking the user to add something
     private boolean askUser() {
-        // Loop until a valid input is given
+        // Inform the current players turn, and remove whitespaces from it
         System.out.println("Player " + currentPlayer + " takes a turn.");
         System.out.print("Enter the numbers to insert to cell (Insert row and col, separated by a comma): ");
         String userInput = scanner.nextLine().trim();
